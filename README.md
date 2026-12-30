@@ -5,7 +5,7 @@ Usa Qwen3 4B in locale tramite Ollama.
 
 ## Requisiti
 - uv
-- Ollama
+- Ollama, installato e avviato (https://ollama.com/download)
 
 ## Installazione
 ```
