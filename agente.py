@@ -34,7 +34,7 @@ tentativi = 0
 superati = False
 
 try:
-    for passo in range(12):
+    for passo in range(max(12, 4 * max_tentativi)):
         msg = client.chat.completions.create(
             model="qwen3:4b", messages=messaggi, tools=strumenti
         ).choices[0].message
