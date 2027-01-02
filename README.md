@@ -20,15 +20,15 @@ uv sync
 uv run agente.py esercizi/es1 1
 uv run agente.py esercizi/es1 3
 ```
-L'ultimo numero è il massimo di patch. Con 1 il modello non vede
-l'output dei test; con 3 lo vede fin dal primo tentativo.
+L'ultimo numero è il massimo di patch. Il modello legge il codice
+con gli strumenti; solo con più di un tentativo può vedere i test.
 Ogni modifica richiede conferma (s/n). Alla fine il file torna
 alla versione difettosa.
 
 ## Risultati
 | Modalità | Esercizi superati | Esercizi con righe estranee modificate |
 |---|---|---|
-| 1 patch | 5/8 | 3/8 |
-| Fino a 3 | 8/8 | 5/8 |
+| 1 patch | 5/8 | 0/8 |
+| Fino a 3 | 8/8 | 0/8 |
 
 Una prova per esercizio e modalità: i risultati possono variare.
