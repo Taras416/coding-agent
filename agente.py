@@ -23,11 +23,13 @@ strumenti = [
     descrivi("leggi_funzione", "Legge una funzione di soluzione.py", "nome"),
     descrivi("proponi_patch", "Sostituisce soluzione.py con il nuovo contenuto completo", "nuovo_codice"),
 ]
-richiesta = "Correggi il bug in soluzione.py. Leggi la funzione e poi usa proponi_patch.\n"
-richiesta += "Codice attuale:\n" + originale
-if max_tentativi > 1:  # solo qui il modello vede i test
+test = (cartella / "test_soluzione.py").read_text(encoding="utf-8")
+nome_funzione = test.split()[3]  # da "from soluzione import nome"
+richiesta = f"La funzione {nome_funzione} in soluzione.py ha un bug. "
+richiesta += "Leggila con leggi_funzione, poi correggila con proponi_patch."
+if max_tentativi > 1:
     strumenti.append(descrivi("esegui_test", "Esegue i test"))
-    richiesta += "\nOutput dei test:\n" + esegui_test(cartella)[1]
+    richiesta += " Prima di correggere, usa esegui_test per vedere l'errore."
 
 messaggi = [{"role": "user", "content": richiesta}]
 tentativi = 0

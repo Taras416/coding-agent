@@ -30,9 +30,27 @@ def esegui_test(cartella):
 
 import difflib
 
+def unisci(vecchio, nuovo):
+    righe = vecchio.splitlines()
+    pezzi = ast.parse(nuovo).body
+    nuove = {p.name: ast.get_source_segment(nuovo, p)
+             for p in pezzi if isinstance(p, ast.FunctionDef)}
+    # dal fondo, per non spostare i numeri di riga
+    for nodo in reversed(ast.parse(vecchio).body):
+        if isinstance(nodo, ast.FunctionDef) and nodo.name in nuove:
+            righe[nodo.lineno - 1:nodo.end_lineno] = nuove.pop(nodo.name).splitlines()
+    for funzione in nuove.values():  # eventuali funzioni nuove, in fondo
+        righe += ["", "", *funzione.splitlines()]
+    importazioni = [ast.get_source_segment(nuovo, p) for p in pezzi
+                    if isinstance(p, (ast.Import, ast.ImportFrom))]
+    return "\n".join(importazioni + righe) + "\n"
+
+
+
 def proponi_patch(percorso, nuovo_codice):
     file = Path(percorso)
     vecchio = file.read_text(encoding="utf-8")
+    nuovo_codice = unisci(vecchio, nuovo_codice)
     diff = difflib.unified_diff(
         vecchio.splitlines(), nuovo_codice.splitlines(),
         "prima", "dopo", lineterm="",
